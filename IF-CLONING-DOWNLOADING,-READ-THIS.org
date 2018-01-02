@@ -1,0 +1,23 @@
+**IMPORTANT NOTE:**
+
+When cloning or downloading bot for custom use, you MUST:
+
+1. Open     package.json
+2. DELETE:
+#+BEGIN_EXAMPLE
+    "dependencies": {
+        "discord.io": "github:woor/discord.io#gateway_v6",
+        "winston": "^2.4.0"
+    }
+}
+#+END_EXAMPLE
+3. REPLACE with:
+#+BEGIN_EXAMPLE
+"dependencies": {}
+}
+#+END_EXAMPLE
+4. Launch your command line (terminal) and run:
+#+BEGIN_EXAMPLE
+npm install discord.io winston --save
+#+END_EXAMPLE
+5. Program will fix and rewrite the dependencies itself. Do NOT close the command line while the process is running.
