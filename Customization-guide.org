@@ -3,40 +3,42 @@ We will walk through the changes to customize this bot if cloning.
 
 *** *Changing images/phrase choice*
 
-In my code, I have an imgArray, and a rand:
+In my code, I have an array (literally =imgArray=), and a command (literally =rand=):
 #+BEGIN_EXAMPLE
 var imgArray = ["imgur", "links", "were", "cut"];
 var rand = imgArray[Math.floor(Math.random() * imgArray.length
 )];
 #+END_EXAMPLE
 Simply replace each link with a phrase. For example, in previous tumblr bots I have listed countries, or animals. Customize this however you want. Note that if you put a link inside quotations, the bot will send the link AND the picture.
+Note: You can change =imgArray= to whatever you want. On my own program I run 6 arrays, literally called =imgArrayOne=, =imgArrayTwo= and so on.
 
 *** *Sending messages to your own channel*
 
-In each case I have my own channel link (hint: the big number after the 'to:'!)
 #+BEGIN_EXAMPLE
             case 'cuddles':
                 bot.sendMessage({
-                    to: 269315209385082880, // <-- Here
+                    to: channelID,
                     message: rand
 #+END_EXAMPLE
 
-Launch Discord, and hover over the channel name. Mine, for example, is #that_very_deep_noise. Right click, then click on Copy ID. Paste that big number in place of the other one.
+Launch Discord, and hover over your specified channel name. Mine, for example, is #that_very_deep_noise. Right click, and if Developer Mode is on, you should see an option to Copy ID. Paste that big number in place of =channelID=.
+Please note that this is for sending messages into a specific channel!
 
 *** *Creating a ping/pong command*
 
-Again, in the case, following the message, there is a rand command:
+Again, in the case, following the message, there is a =rand= command:
 #+BEGIN_EXAMPLE
             case 'cuddles':
                 bot.sendMessage({
-                    to: 269315209385082880,
-                    message: rand // <-- Here
+                    to: channelID,
+                    message: rand
 #+END_EXAMPLE
 
-Replace rand with 'Pong!' and 'cuddles': with 'ping':
+Replace =rand= with =Pong!= and =cuddles= with =ping=:
 #+BEGIN_EXAMPLE
             case 'ping':
                 bot.sendMessage({
-                    to: 269315209385082880,
+                    to: channelID,
                     message: 'Pong!'
 #+END_EXAMPLE
+If you use a specific quote, like =ping/pong= versus a command like =rand=, you need to put your quote in quotation marks.
