@@ -2,7 +2,7 @@
 
 When cloning or downloading bot for custom use, you MUST:
 
-1. Open     package.json
+1. Open =package.json=
 2. DELETE:
 #+BEGIN_EXAMPLE
     "dependencies": {
@@ -20,4 +20,4 @@ When cloning or downloading bot for custom use, you MUST:
 #+BEGIN_EXAMPLE
 npm install discord.io winston --save
 #+END_EXAMPLE
-5. Program will fix and rewrite the dependencies itself. Do NOT close the command line while the process is running.
+5. Program will fix and rewrite the dependencies itself. Do NOT close the command line while the process is running. Without rewriting the dependences, you don't download their =node_modules= files, and they won't update for you.
