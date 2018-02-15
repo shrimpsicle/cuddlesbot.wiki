@@ -22,7 +22,7 @@ Note: You can change =imgArray= to whatever you want. On my own program I run 6 
 #+END_EXAMPLE
 
 Launch Discord, and hover over your specified channel name. Mine, for example, is #that_very_deep_noise. Right click, and if Developer Mode is on, you should see an option to Copy ID. Paste that big number in place of =channelID=.
-Please note that this is for sending messages into a specific channel!
+Please note that this is for sending messages into a specific channel! However, if you leave it as =channelID=, your bot will already have DM functionality and can send messages into any channel.
 
 *** *Creating a ping/pong command*
 
@@ -42,3 +42,17 @@ Replace =rand= with =Pong!= and =cuddles= with =ping=:
                     message: 'Pong!'
 #+END_EXAMPLE
 If you use a specific quote, like =ping/pong= versus a command like =rand=, you need to put your quote in quotation marks.
+
+*** *Using your bot to send pictures*
+
+It's extremely easy to send pictures/links once you understand what the code is actually doing, otherwise it will take a lot (and I mean a lot) of troubleshooting. Start with your message code:
+#+BEGIN_EXAMPLE
+            case 'ping':
+                bot.sendMessage({
+                    to: channelID,
+                    message: 'Pong!'
+#+END_EXAMPLE
+
+If you replace =message= with =file=, now your bot looks to embed an image/file. If you want to randomize your image, replace ='Pong!'= with your variable. (In this case, it's =rand=.)
+
+Between =var cmd = args[0];= and =switch(cmd) {=, you should put have your variables. Note that I have replaced my git code with placeholders, however you can easily create a folder, toss your photos/files in, and make each element of the array "./file/name/location/filename.png". It does not have to be a PNG file, however.
